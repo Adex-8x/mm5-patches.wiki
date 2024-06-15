@@ -21,11 +21,11 @@ Currently, we feel as though no other SkyTemple patches should be included in MM
 - `$PERFORMANCE_PROGRESS_LIST[61]` decides if Actors should appear on the Touch or Top Screen. If 0, Actors will appear on the Touch Screen. If 1, Actors will appear on the Top Screen.
 - `$PERFORMANCE_PROGRESS_LIST[62]` is used when managing special persistent windows created by Special Process 254 and should not be enabled/disabled in scripts.
 - `$PERFORMANCE_PROGRESS_LIST[63]` is used by a legacy patch used to manage credits displaying. This may not be used in the end, but regardless, this variable should not be used by participants.
-- `$SCENARIO_SUB1` is used by [`Custom Dialogue Box Formats`](https://github.com/Adex-8x/mm5-patches/wiki/_new#custom-dialogue-box-formats).
-- `$SCENARIO_SUB2` is used by [`Custom Dialogue Box Formats`](https://github.com/Adex-8x/mm5-patches/wiki/_new#custom-dialogue-box-formats).
-- `$SCENARIO_SUB3` is used by [`Custom Dialogue Box Formats`](https://github.com/Adex-8x/mm5-patches/wiki/_new#custom-dialogue-box-formats).
+- `$SCENARIO_SUB1` is used by [`Custom Dialogue Box Formats`](https://github.com/Adex-8x/mm5-patches/wiki/MM5-Features#custom-dialogue-box-formats).
+- `$SCENARIO_SUB2` is used by [`Custom Dialogue Box Formats`](https://github.com/Adex-8x/mm5-patches/wiki/MM5-Features#custom-dialogue-box-formats).
+- `$SCENARIO_SUB3` is used by [`Custom Dialogue Box Formats`](https://github.com/Adex-8x/mm5-patches/wiki/MM5-Features#custom-dialogue-box-formats).
 - `$SCENARIO_TALK_BIT_FLAG` may *only* be used in scripts and not in any ASM/C code.
-- `$VERSION` is used by [`Custom Dialogue Box Formats`](https://github.com/Adex-8x/mm5-patches/wiki/_new#custom-dialogue-box-formats).
+- `$VERSION` is used by [`Custom Dialogue Box Formats`](https://github.com/Adex-8x/mm5-patches/wiki/MM5-Features#custom-dialogue-box-formats).
 
 Any variable not currently listed is fair game to use in scripts or custom code! While scripting, however, it is strongly encouraged that you initialize your used variables at the start of your scene, to prevent any conflicts when scenes are all played sequentially.
 
