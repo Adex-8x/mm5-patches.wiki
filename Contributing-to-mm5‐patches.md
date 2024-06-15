@@ -10,13 +10,13 @@ The dedicated ASM patch section begins at `0x023DA1B0` in Overlay36, consisting 
 ## C Patches
 The dedicated C patch section begins at `0x023DB1B0` in Overlay36, consisting of 0x2E50 bytes. Feel free to edit any of the files as you see fit in [`src/`](https://github.com/Adex-8x/mm5-patches/tree/main/src/), as well as [`patch.asm`](https://github.com/Adex-8x/mm5-patches/blob/main/patches/patch.asm). As far as a brief overview of each of the files you're most likely to work with...
 
-### extern.h
-A header file used to declare various custom definitions, most prominently functions documented in [custom_NA.ld](https://github.com/Adex-8x/mm5-patches/blob/main/symbols/custom_NA.ld). 
+### [`extern.h`](https://github.com/Adex-8x/mm5-patches/blob/main/src/extern.h)
+A header file used to declare various custom definitions, most prominently functions documented in [`custom_NA.ld`](https://github.com/Adex-8x/mm5-patches/blob/main/symbols/custom_NA.ld). 
 
-### main.c
+### [`main.c`](https://github.com/Adex-8x/mm5-patches/blob/main/src/main.c)
 The catch-all general file for placing custom C code. This includes code that isn't specific to special processes or script menus. Pretty much anything can go here, be it custom text tags, hijacking how scenes work, updating custom windows...if you can name it, you can code it!
 
-### menus.c
+### [`menus.c`](https://github.com/Adex-8x/mm5-patches/blob/main/src/menus.c)
 The file used for anything and everything related to writing custom script menus. What exactly is a script menu? In the case of MM5, we specifically mean menus created by the script opcode [`message_Menu`](https://wiki.skytemple.org/index.php/List_of_Opcodes#0x9d_-_message_Menu). We've set up a system that allows contributors to write custom menus using the opcode, with new IDs starting at 100. The current main use case is creating a custom scene selector menu.
 
 You'll note that script menus go through two phases:
@@ -25,10 +25,10 @@ You'll note that script menus go through two phases:
 
 The "Creation" Phase only gets called once per `message_Menu` call, and is for initializing the main menu that will be run. Afterwards, the "Update" Phase gets run every frame. A script routine will hang on `message_Menu` until it receives a non-zero return value. As such, the "Update" Phase is crucial and must handle safely deleting menus upon their completion, as well as what to do once an option is pressed.
 
-### patch.asm
+### [`patch.asm`](https://github.com/Adex-8x/mm5-patches/blob/main/patches/patch.asm)
 Often used in conjunction with `main.c`, this file is for any overwriting any instructions down at the ASM level. More often than not, you'll find yourself overwriting the base game's code to branch to your own custom ASM/C code.
 
-### special_processes.c
+### [`special_processes.c`](https://github.com/Adex-8x/mm5-patches/blob/main/src/special_processes.c)
 The file used for creating new special processes. Special processes may be written in ASM and imported via `ExtractSPCode`, but processes with IDs 100 and above are strictly reserved for processes written in C!
 
 Oh, yes, and you'll also note that a handful of base game processes are hijacked to not use their base game effect. These special processes normally perform actions related to the Top Menu, but MM5 has no need for this, so we see them as a defect! The custom code there is just to prevent loading the Top Menu in a bit of a fun way. There's nothing suspicious going on there at the end of the day!
