@@ -29,7 +29,7 @@ The "Creation" Phase only gets called once per `message_Menu` call, and is for i
 Often used in conjunction with `main.c`, this file is for any overwriting any instructions down at the ASM level. More often than not, you'll find yourself overwriting the base game's code to branch to your own custom ASM/C code.
 
 ### [`special_processes.c`](https://github.com/Adex-8x/mm5-patches/blob/main/src/special_processes.c)
-The file used for creating new special processes. Special processes may be written in ASM and imported via `ExtractSPCode`, but processes with IDs 100 and above are strictly reserved for processes written in C!
+The file used for creating new special processes. Special processes may be written in ASM and imported via [`ExtractSPCode`](https://wiki.skytemple.org/index.php/ExtractSPCode), but processes with IDs 100 and above are strictly reserved for processes written in C!
 
 Oh, yes, and you'll also note that a handful of base game processes are hijacked to not use their base game effect. These special processes normally perform actions related to the Top Menu, but MM5 has no need for this, so we see them as a defect! The custom code there is just to prevent loading the Top Menu in a bit of a fun way. There's nothing suspicious going on there at the end of the day!
 
