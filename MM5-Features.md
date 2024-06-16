@@ -70,7 +70,7 @@ If script variable `$VERSION` is equal to 11621, the game will pick all of its t
 - `$SCENARIO_SUB3[0]`: Screen (0 for bottom screen, 1 for top screen)
 - `$SCENARIO_SUB3[1]`: Frame (usually this is 0xFD, but 0xFA will display no visible textbox, similar to `message_Explanation`)
 
-Please keep in mind for $SCENARIO_SUB1 and $SCENARIO_SUB2, its values are multiplied by 8 when displayed.
+Please keep in mind for `$SCENARIO_SUB1` and `$SCENARIO_SUB2`, its values are essentially pixels multiplied by 8 when displayed.
 A helpful macro to use when scripting could be:
 ```
 macro set_dbox_attributes($x_offset, $y_offset, $width, $height, $screen, $frame)
