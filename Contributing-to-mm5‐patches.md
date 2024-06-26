@@ -8,7 +8,7 @@ It's also encouraged to familiarize yourself with this repo's [`.gitignore`](htt
 The dedicated ASM patch section begins at `0x023DA1B0` in Overlay36, consisting of 0x1000 bytes. It is strongly encouraged that patches are written in C, but ASM is also acceptable. Please contribute any standalone ASM patches in the [`asm/`](https://github.com/Adex-8x/mm5-patches/tree/main/asm/) folder of this repository. We won't be strict on how this is formatted; if it can be applied by ARMIPS in any way (this includes skypatches and special processes), then it's all good.
 
 ## C Patches
-The dedicated C patch section begins at `0x023DB1B0` in Overlay36, consisting of 0x2E50 bytes. Feel free to edit any of the files as you see fit in [`src/`](https://github.com/Adex-8x/mm5-patches/tree/main/src/), as well as [`patch.asm`](https://github.com/Adex-8x/mm5-patches/blob/main/patches/patch.asm). As far as a brief overview of each of the files you're most likely to work with...
+The dedicated C patch section begins at `0x023DB1B0` in Overlay36, consisting of 0x4E50 bytes. Feel free to edit any of the files as you see fit in [`src/`](https://github.com/Adex-8x/mm5-patches/tree/main/src/), as well as [`patch.asm`](https://github.com/Adex-8x/mm5-patches/blob/main/patches/patch.asm). As far as a brief overview of each of the files you're most likely to work with...
 
 ### [`extern.h`](https://github.com/Adex-8x/mm5-patches/blob/main/src/extern.h)
 A header file used to declare various custom definitions, most prominently functions documented in [`custom_NA.ld`](https://github.com/Adex-8x/mm5-patches/blob/main/symbols/custom_NA.ld). 
