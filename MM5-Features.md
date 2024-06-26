@@ -30,6 +30,11 @@ Currently, we feel as though no other SkyTemple patches should be included in MM
 Any variable not currently listed is fair game to use in scripts or custom code! While scripting, however, it is strongly encouraged that you initialize your used variables at the start of your scene, to prevent any conflicts when scenes are all played sequentially.
 
 ### Special Processes
+- 64: `NullObjVram`. Completely darkens the OBJ VRAM of a certain engine.
+  - Param 1: 0 for Touch Screen, anything else for Top Screen
+  - Param 2: Unused
+  - Returns: Always 0
+
 - 100: `ChangeBorderColor`. Changes the border/frame color of the textbox.
   - Param 1: Frame Color
     - 0: Blue
@@ -44,7 +49,7 @@ Any variable not currently listed is fair game to use in scripts or custom code!
   - Param 2: Unused
   - Returns: Always 0
 
-- 102: `CheckInputStatus` (originally by Irdkwia). Checks if a series of buttons is currently being held or pressed.
+- 102: `CheckInputStatus` (originally by [Irdkwia](https://github.com/irdkwia)). Checks if a series of buttons is currently being held or pressed.
   - Param 1: Button bitfield; a single integer whose bits represent buttons:
     > - 0th: A
     > - 1st: B
@@ -60,6 +65,27 @@ Any variable not currently listed is fair game to use in scripts or custom code!
     > - 11th: Y
   - Param 2: Mode (0 for pressed, anything else for held. It's strongly recommended checking for held buttons instead of pressed.)
   - Returns: Whether or not the series of button(s) is being pressed/held.
+
+- 110: `DisplayImageOnTopScreen` (by [Marius](https://github.com/marius851000)). Displays a converted `.png` to the Top Screen. More specifically, it displays a `.raw` file from the `CUSTOM/SCREEN/` folder of the ROM. Ideally should be used while the Top Screen is in mode 0 via `back2_SetMode(0);`.
+  - Param 1: File ID (i.e., a parameter of 1 will load `0001.raw`)
+  - Param 2: Unused
+  - Returns: N/A
+
+- 111: `TopScreenReturnToNormal` (by [Marius](https://github.com/marius851000)). Refreshes the Top Screen to its state before Special Process 110 or 112 was used.
+  - Param 1: Unused
+  - Param 2: Unused
+  - Returns: N/A
+
+- 112: `InitDrawingOnTopScreen` (by [Marius](https://github.com/marius851000)). Displays and animates a converted `.svg` to the Top Screen. More specifically, it displays a `.prp` file from the `CUSTOM/DRAWING/` folder of the ROM. Ideally should be used while the Top Screen is in mode 0 via `back2_SetMode(0);`.
+  - Param 1: File ID (i.e., a parameter of 1 will load `0001.prp`)
+  - Param 2: Unused
+  - Returns: N/A
+
+### Custom Top Screen Graphics
+Thanks to [Marius](https://github.com/marius851000), Special Processes 110 and 112 will display custom PNGs and SVGs to the Top Screen! However, to be properly rendered, the original files must first be converted into different formats that the game will parse at runtime. In other words, you _cannot_ just stick a PNG in the ROM and expect it to be displayed. You must follow certain steps:
+1. Place the desired PNGs in `fs_patch_source/screen/` and SVGs in `fs_patch_source/drawing/`, titled with a series of four numbers. PNGs must also be 256x256 and 16bpp.
+2. Ensure that a `rom_true_base.nds` exists in the root directory. This will be used as the source file to generate a new `rom.nds`.
+3. Run `make -f compile_ressources.mk` in the root directory. If your files are valid, a new `rom.nds` will be generated! This will contain your custom images without having to manually unpack the ROM and insert the desired files.
 
 ### Custom Dialogue Box Formats
 If script variable `$VERSION` is equal to 11621, the game will pick all of its textbox attributes from the six indexed values of `$SCENARIO_SUB1`, `$SCENARIO_SUB2`, and `$SCENARIO_SUB3`! The values are as follows:
