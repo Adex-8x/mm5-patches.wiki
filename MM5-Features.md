@@ -9,7 +9,7 @@ MysteryMail Event #5 is powered by various ASM and C patches featured in SkyTemp
 - [`ChangeTextSound`](https://wiki.skytemple.org/index.php/ChangeTextSound)
 - [`DisplayScriptVariable`](https://wiki.skytemple.org/index.php/DisplayScriptVariable)
 - [`ExpandPokeList`](https://wiki.skytemple.org/index.php/ExpandPokeList): Participants looking to add new Pokémon to MM5 need not worry about running out of potential slots! Any `DmyPk` entry in the game represents an unused entry, so feel free to fill that in with a Pokémon of your choice!
-- [`ExtraSpace`](https://wiki.skytemple.org/index.php/ExtraSpace): Please note! The `mm5-patches` repository makes heavy use of Overlay36. If you are planning to write your own custom code for the hack, please view the contribution guidelines for usable regions.
+- [`ExtraSpace`](https://wiki.skytemple.org/index.php/ExtraSpace): Please note! The `mm5-patches` repository makes heavy use of Overlay36. If you are planning to write your own custom code for the hack, please view the [contribution guidelines](https://github.com/Adex-8x/mm5-patches/wiki/Contributing-to-mm5%E2%80%90patches) for usable regions.
 - [`ExtractObjectTable`](https://wiki.skytemple.org/index.php/ExtractObjectTable)
 - [`ExtractSPCode`](https://wiki.skytemple.org/index.php/ExtractSPCode): Contributors looking to include new special processes may either contribute ASM code to be imported via this patch, or written directly in C.
 
@@ -25,6 +25,7 @@ Currently, we feel as though no other SkyTemple patches should be included in MM
 - `$SCENARIO_SUB2` is used by [`Custom Dialogue Box Formats`](https://github.com/Adex-8x/mm5-patches/wiki/MM5-Features#custom-dialogue-box-formats).
 - `$SCENARIO_SUB3` is used by [`Custom Dialogue Box Formats`](https://github.com/Adex-8x/mm5-patches/wiki/MM5-Features#custom-dialogue-box-formats).
 - `$SCENARIO_TALK_BIT_FLAG` may *only* be used in scripts and not in any ASM/C code.
+- `$SIDE06_ROOM` is used by Special Process 115.
 - `$VERSION` is used by [`Custom Dialogue Box Formats`](https://github.com/Adex-8x/mm5-patches/wiki/MM5-Features#custom-dialogue-box-formats).
 
 Any variable not currently listed is fair game to use in scripts or custom code! While scripting, however, it is strongly encouraged that you initialize your used variables at the start of your scene, to prevent any conflicts when scenes are all played sequentially.
